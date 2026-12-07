@@ -16,7 +16,7 @@ double-click it. Nothing to install.
 - First start: Windows may say *"Windows protected your PC"* (the app isn't signed): click
   **More info → Run anyway**. Allow it in the firewall prompt too, otherwise fewer people can
   connect to you.
-- Settings, Soulseek login and the log are kept in `%APPDATA%\SC2SS`; downloads go to
+- Settings, Soulseek login, the Not downloaded list and the log are kept in `%APPDATA%\SC2SS`; downloads go to
   `Music\SC2SS` unless you pick another folder. Every user needs their own Soulseek account.
 - To use your own logo, put `logo.png` (or `splash.png`) in `%APPDATA%\SC2SS`.
 - `SC2SS.exe --selftest` checks that everything inside the exe works and writes the result to
@@ -109,6 +109,21 @@ Double-click **`SC2SS.bat`**. The first start installs the dependencies.
    slot or queue). Pick one, or **Next best source**, and the app drops the current person right
    away. A switch you make doesn't count toward "People to try", and that person isn't marked as
    unreliable.
+8. **Not downloaded** (top right, with the count) opens a list of every track that couldn't be
+   downloaded, **from all sessions** (and from command-line runs). Each one shows why, which
+   playlist it came from, when it was last tried and how many times. A track leaves the list by
+   itself once it's downloaded. From there you can:
+   - **Retry** one track, or tick several (shift-click for a range) and **Download again**. With
+     nothing ticked, **Retry all shown** tries everything in the current tab / search. They go into
+     their playlist's folder under *Save to*, like a normal download.
+   - Filter by **Unavailable at the moment** / **Not on Soulseek**, or search by artist, title or
+     playlist.
+   - **Copy list** or **Save as .txt…** (one `Artist - Title` per line, so **Open .txt…** loads it
+     back), **Remove from list**, **Clear all…**. Double-click a track to open it on
+     SoundCloud/Spotify; right-click for more.
+
+   Stopped downloads and failed logins aren't added. The list is kept in `missed_tracks.json`
+   next to the settings.
 
 Settings also has *parallel downloads*, *minimum speed* (swap a slow peer for the next file),
 *wait for busy peer*, *max length difference*, the listening port and a share folder.
@@ -150,7 +165,8 @@ python -m venv .venv
 ```
 
 Files go to `downloads\<playlist name>\Artist - Title.flac`. Each run also writes
-`_report.csv`, listing what was downloaded, from whom, and why any track failed.
+`_report.csv`, listing what was downloaded, from whom, and why any track failed. Tracks that
+couldn't be downloaded are also added to the desktop app's **Not downloaded** list.
 Running the same command again skips tracks you already have.
 
 ## How a file is chosen

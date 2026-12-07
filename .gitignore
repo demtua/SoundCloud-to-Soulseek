@@ -1,0 +1,15 @@
+.venv/
+.env
+downloads/
+__pycache__/
+*.pyc
+.pytest_cache/
+gui_settings.json
+sc2ss_gui.log
+build/
+dist/
+selftest.txt
+spotify_token.json
+spotify_token.json.tmp
+missed_tracks.json
+missed_tracks.json.tmp
